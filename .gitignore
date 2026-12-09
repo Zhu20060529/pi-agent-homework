@@ -1,0 +1,16 @@
+# 编译产物与依赖
+node_modules/
+.pi/npm/
+.venv/
+__pycache__/
+*.pyc
+
+# Pi 凭据 —— 绝不提交
+auth.json
+.env
+*.key
+
+# 系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
