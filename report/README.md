@@ -301,6 +301,10 @@ pi
 
 ![S8 启动发现 pptx](images/08-skill-discovery.png)
 
+> 启动界面同时显示了两个资源区：
+> `[Skills]` → `pptx`，`[Extensions]` → `pi-web-access:dist`。
+> 这一张图就同时证明了任务五的插件加载和任务六的 Skill 发现。
+
 **实际调用**：
 
 ```
@@ -321,6 +325,9 @@ pi
 > `clean.py`、`apply_theme.js`、`office/validate.py` 等工具。
 
 ![S8 调用 pptx skill](images/08-skill-call.png)
+
+> 截图里能看到 `[skill] pptx (ctrl+o to expand)`，说明这次是**显式加载**了 Skill，
+> 而不是模型自己碰巧提到它。
 
 > 截图说明：从项目目录启动 Pi 后显示 pptx 已发现，并展示 `/skill:pptx` 的调用及回复。
 >
@@ -421,5 +428,6 @@ Pi Package 是打包分发单位，**一个包里可以同时含 Extension、Ski
 | 任务四测试代码 | `scripts/hello.py` |
 | 任务四测试图片 | `scripts/pi-image-test.png` |
 | 各任务分节说明 | `docs/` |
+
 
 
