@@ -1,0 +1,65 @@
+﻿Pi Agent 实践课 - 实际运行验证记录
+生成时间: 2026-12-09 15:02:56
+Pi 版本: 1.8.0
+Node: v24.18.0
+工作目录: D:\projects\study\pi-test
+----------------------------------------------------------------------
+
+[1] 任务一 - 安装与启动
+  安装命令: $env:npm_config_cache="$env:TEMP\npmcache-pi"; irm https://pi.dev/install.ps1 | iex
+  安装结果: Pi was installed successfully. / pi --version = 1.8.0
+  首次失败原因: npm cache 目录 D:\Node,js\node_cache 不可写 (EPERM / errno -4048)
+
+[2] 任务二 - 配置模型与首次会话
+  提供商: deepseek (API key, 存于 ~/.pi/agent/auth.json, 未提交仓库)
+  pi auth check --provider deepseek => ready
+  可用模型: deepseek-flash (1M context, 384K max-out, thinking: yes, images: yes)
+              deepseek-v4-pro (1M context, 384K max-out, thinking: yes, images: no)
+  提问: 你好
+  回复: 你好！有什么可以帮你的吗？
+
+[3] 任务三 - 切换模型与思考级别
+  切换前模型: deepseek-flash
+  切换后模型: deepseek-v4-pro
+  提问: 请用一句话解释持续集成
+  deepseek-v4-pro 回复: 持续集成（CI）是一种软件开发实践，要求团队成员频繁地（通常每天多次）将代码变更合并到主干分支，并通过自动化构建和测试来快速发现集成错误。
+  思考级别切换: off -> high (--thinking high)
+  deepseek-flash + high 回复: 持续集成（CI）是指开发者频繁地把代码提交到共享主干，每次提交都自动触发构建和测试，从而尽早发现并修复集成错误的一种开发实践。
+
+[4] 任务四A - @ 引用代码文件
+  引用文件: hello.py (D:\projects\study\pi-test\hello.py)
+  提问: 请解释这个文件的功能，说明运行后输出什么。只解释，不修改文件。
+  回复摘要:
+    1. 定义函数 add(a, b)，返回参数 a + b 的和
+    2. 调用 add(2, 3) 并把返回值传给 print()
+    3. 脚本没有 if __name__ == "__main__": 保护，执行即打印
+  输出结果: 5   (模型已实际运行 python hello.py 验证)
+
+[5] 任务四B - 粘贴图片测试
+  图片: pi-image-test.png (200x200, 白色背景, 蓝色方块, 白色数字 7)
+  提问: 请描述图片中的颜色、形状和数字。
+  回复摘要:
+    - 蓝色正方形色块居中，四边留白约 50px，边长约 100px
+    - 主色 #2563EB 左右，背景纯白
+    - 正方形内下方为白色无衬线数字 7
+  识别结果: 与原图一致 (蓝色方块 + 数字 7)
+
+[6] 任务五 - 插件安装与试用
+  插件: pi-web-access (npm, https://www.npmjs.com/package/pi-web-access)
+  仓库: https://github.com/nicobailon/pi-web-access
+  用途: 网页搜索、URL 抓取、GitHub 仓库克隆、PDF 提取、YouTube 视频理解
+  安装命令: pi install npm:pi-web-access -l   (项目级)
+  安装输出: Installed npm:pi-web-access (211 个包)
+  加载验证: pi list --approve => npm:pi-web-access -> D:\projects\study\.pi\npm\node_modules\pi-web-access
+  试用提问: 请获取 https://example.com 的页面标题
+  试用结果: 页面标题: Example Domain
+
+[7] 任务六 - PPT Skill 安装与调用
+  源: https://github.com/anthropics/skills  path: skills/pptx
+  commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+  目录: D:\projects\study\.pi\skills\pptx  (59 个文件)
+  调用: /skill:pptx 请说明这个 Skill 的名称、用途和所在目录。
+  回复: 名称=pptx, 目录=D:/projects/study/.pi/skills/pptx, 定义文件=SKILL.md
+        用途涵盖 pptx/potx 的创建、读取、编辑、组合拆分、模板处理
+  发现验证: 从项目目录启动 pi 后，资源列表中出现 pptx
+
