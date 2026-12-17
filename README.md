@@ -1,4 +1,4 @@
-# Pi Agent 实践作业
+﻿# Pi Agent 实践作业
 
 ## 实践课 1：Pi Agent 安装与使用
 
@@ -9,6 +9,10 @@
 小组组织：`astudytissue`　·　小组代码仓库：https://github.com/astudytissue/pi-hunnu-2026
 
 报告：[实践课2 报告](report/p2-readme.md)　·　[依赖关系图源](report/p2-dependency.mmd)
+
+## 实践课 3：Pi Agent 源码安装与编译
+
+报告：[实践课3 报告](report/p3-readme.md)
 
 ## 环境信息
 
@@ -57,3 +61,4 @@ pi
 ```
 
 详见 [个人实验报告](report/README.md)。
+
