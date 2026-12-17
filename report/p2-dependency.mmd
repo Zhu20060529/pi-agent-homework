@@ -1,0 +1,47 @@
+```mermaid
+graph TD
+    subgraph Base["基础层（无内部依赖）"]
+        TELEMETRY["telemetry<br/>遥测契约"]
+        SCHEMA["schema<br/>JSON Schema 构建与校验"]
+        TUI["tui<br/>终端 UI 框架"]
+        CODEMODE["codemode<br/>QuickJS 沙箱"]
+        MCP["mcp<br/>MCP 客户端"]
+    end
+
+    subgraph Core["核心层"]
+        CHORD["chord<br/>跨进程对象运行时"]
+        AI["ai<br/>统一 LLM API"]
+    end
+
+    subgraph Orch["编排层"]
+        DURABLE["durable<br/>持久化 Agent 引擎"]
+        AGENT["agent<br/>有状态 Agent 核心"]
+    end
+
+    subgraph Env["远端环境层"]
+        ENV["env<br/>远程执行环境"]
+    end
+
+    subgraph App["应用层"]
+        CODING["coding-agent<br/>Pi CLI 编码助手"]
+    end
+
+    CHORD --> SCHEMA
+    CHORD --> TELEMETRY
+    AI --> SCHEMA
+    AI --> TELEMETRY
+    DURABLE --> CHORD
+    DURABLE --> AI
+    DURABLE --> CODEMODE
+    DURABLE --> SCHEMA
+    DURABLE --> TELEMETRY
+    ENV --> CHORD
+    ENV --> DURABLE
+    AGENT --> AI
+    AGENT --> SCHEMA
+    CODING --> AGENT
+    CODING --> AI
+    CODING --> CODEMODE
+    CODING --> MCP
+    CODING --> TUI
+```
