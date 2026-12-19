@@ -1,0 +1,7 @@
+﻿=== Session B (读取文件) ===
+命令: node .\packages\coding-agent\dist\cli.js -p "请用 read 工具读取当前目录的 practice4.txt，并告诉我文件中的实验代号。" --provider deepseek --model deepseek-flash
+[P4] Agent 即将请求模型
+[P4] 工具结果已加入上下文
+[P4] Agent 即将请求模型
+回复: 文件中的实验代号是 `Zhu20060529-P4-2026`。
+工具调用: 1 次 read 工具  模型请求轮次: 2

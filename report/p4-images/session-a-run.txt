@@ -1,0 +1,5 @@
+﻿=== Session A (直接问答) ===
+命令: node .\packages\coding-agent\dist\cli.js -p "请直接用一句话解释什么是 Git 分支。" --provider deepseek --model deepseek-flash
+[P4] Agent 即将请求模型
+回复: Git 分支本质上是一条指向某次提交的、可移动的轻量指针，让你能从同一提交历史中分出一条独立线路来开发新功能或修复问题，而不影响其他分支。
+工具调用: 0 次  模型请求轮次: 1
